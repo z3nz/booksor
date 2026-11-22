@@ -2,8 +2,8 @@
 
 Status: **first wave done, except Korean.** Steps 1–4 done, Spanish is live on `booksor-es` (2026-11-20). Batch A (Portuguese,
 French, German, Italian) is live (2026-11-20). Batch B (Russian, Indonesian, Vietnamese, Swahili, Tagalog) is
-live (2026-11-22). Batch C (Chinese, Arabic, Hindi) is built and tested (2026-11-22); next are its deploy and checks
-by hand. Korean is on hold.
+live (2026-11-22). Batch C (Chinese, Arabic, Hindi) is live too (2026-11-22); next are the checks by hand.
+Korean is on hold.
 
 ## Where we are
 
@@ -167,8 +167,8 @@ Sources:
    - **Batch B** ✅ live 2026-11-22 (`58e6a6c`, all five Workers created in one build): `svoboda` (ru), `ayt` (id),
      `vi1934` (vi), `neno` (sw), `tlulb` (tl), 1,191 files each. The footer now has a compact language menu. See
      [Batch B notes](#batch-b-notes). Still to do: the checks by hand.
-   - **Batch C** 🟡 built and tested 2026-11-22: `cuv` (zh), `svd` (ar), `irv` (hi). See
-     [Batch C notes](#batch-c-notes). Still to do: deploy, then the checks by hand. Korean is on hold.
+   - **Batch C** ✅ live 2026-11-22 (`5bf2cc9`): `cuv` (zh), `svd` (ar), `irv` (hi). See
+     [Batch C notes](#batch-c-notes). Still to do: the checks by hand. Korean is on hold.
 
 ## First wave: languages and translations
 
@@ -316,6 +316,10 @@ Verse numbering checked against the BSB for every candidate (2026-11-22):
   Arabic plural rules (one, two, 3–10, 11+).
 - **Hindi:** the IRV's bracketed cross-references are stripped (~2,500 verses; all removed brackets checked: only
   book abbreviations). Book abbreviations are the IRV's own (यूह., प्रका.). Devanagari digits work in references.
+- **Deploy:** the first build (`9eb0df9`) failed in its tests, before deploying anything: building a language's
+  search index inside its first famous-verse test took over vitest's 5 s limit on the build machine (Vietnamese,
+  Chinese, Arabic). The index is now built in `beforeAll` with a 2-minute limit (`5bf2cc9`). The live site was
+  unaffected. Builds run the tests, so keep slow setup out of individual tests.
 - **Checked by screenshot** at phone width: Arabic, Chinese and Hindi chapters, the Arabic home page, the language
   menu in both directions (it now sits on its own line, so it never opens off the edge of the page), and
   Arabic and Chinese verse images (Chinese wraps between characters).

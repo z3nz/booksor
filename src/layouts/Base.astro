@@ -58,7 +58,13 @@ const canonical = new URL(Astro.url.pathname.replace(/\.html$/, '').replace(/\/$
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta name="twitter:card" content="summary" />
+    <!-- Link-preview picture for messages and social sites (drawn by scripts/make-og-image.ts) -->
+    <meta property="og:image" content={new URL('/og-image.png', Astro.site)} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Booksor: Read the Bible, beautifully." />
+    <meta name="twitter:card" content="summary_large_image" />
     <!--
       Apply saved theme, text size, focus and study mode before the page paints (no flash). Pages change
       without a full reload, which resets these on <html>, so they're applied again after each swap.

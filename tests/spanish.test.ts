@@ -1,5 +1,5 @@
 import { existsSync, readFileSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 import { bookName, messages, uiLang } from '../src/i18n/index.ts';
 import { BOOKS, bookBySlug } from '../src/lib/books.ts';
 import { formatReference, parseReference } from '../src/lib/reference.ts';
@@ -70,16 +70,23 @@ describe('menus', () => {
 });
 
 // Search quality, when the data has been built (pnpm data)
-describe.skipIf(!existsSync('public/search/words-es.json'))('Spanish search', () => {
-  const rows = JSON.parse(readFileSync('public/search/words-es.json', 'utf8')) as SearchRow[];
-  const display = new Map(
-    (JSON.parse(readFileSync('public/search/rv1909.json', 'utf8')) as SearchRow[]).map((r) => [verseKey(r[0], r[1], r[2]), r[3]]),
-  );
-  const index = buildIndex(rows, 'es');
+const hasSearchData = existsSync('public/search/words-es.json');
+describe.skipIf(!hasSearchData)('Spanish search', () => {
+  let rows: SearchRow[];
+  let display: Map<string, string>;
+  let index: ReturnType<typeof buildIndex>;
   const top = (q: string) => {
     const h = search(index, rows, display, q, 5, 'es').hits[0];
     return h && `${bookName(h.b, 'es')} ${h.c}:${h.v}`;
   };
+
+  beforeAll(() => {
+    rows = JSON.parse(readFileSync('public/search/words-es.json', 'utf8')) as SearchRow[];
+    display = new Map(
+      (JSON.parse(readFileSync('public/search/rv1909.json', 'utf8')) as SearchRow[]).map((r) => [verseKey(r[0], r[1], r[2]), r[3]]),
+    );
+    index = buildIndex(rows, 'es');
+  });
 
   it.each([
     ['Jehová es mi pastor', 'Salmos 23:1'],
@@ -87,5 +94,5 @@ describe.skipIf(!existsSync('public/search/words-es.json'))('Spanish search', ()
     ['de tal manera amó Dios al mundo', 'Juan 3:16'],
     ['la caridad es sufrida', '1 Corintios 13:4'],
     ['todo lo puedo en Cristo', 'Filipenses 4:13'],
-  ])('“%s” finds %s', (q, want) => expect(top(q)).toBe(want));
+  ])('”%s” finds %s', (q, want) => expect(top(q)).toBe(want));
 });

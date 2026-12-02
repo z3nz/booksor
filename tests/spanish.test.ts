@@ -94,5 +94,5 @@ describe.skipIf(!hasSearchData)('Spanish search', () => {
     ['de tal manera amó Dios al mundo', 'Juan 3:16'],
     ['la caridad es sufrida', '1 Corintios 13:4'],
     ['todo lo puedo en Cristo', 'Filipenses 4:13'],
-  ])('”%s” finds %s', (q, want) => expect(top(q)).toBe(want));
+  ])('“%s” finds %s', (q, want) => expect(top(q)).toBe(want));
 });
